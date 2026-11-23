@@ -1,6 +1,6 @@
 {
 	"name": "js",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "JavaScript engine bindings for LuaJIT.",
 	"authors": ["David Cruz <david@bycruz.dev>"],
 	"features": {
