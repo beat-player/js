@@ -5,7 +5,9 @@
 --
 -- quickjs: QuickJS-ng's amalgam plus `raw/quickjs.c`, a small bridge that owns the runtime and
 -- context, evaluates a global script, drains promise jobs and turns exceptions into text. Built
--- into one shared library, `raw/quickjs.<ext>`. quickjs-libc is left out (no QJS_BUILD_LIBC).
+-- into one shared library, `raw/libquickjs.<ext>`: not `raw/quickjs.<ext>`, which lde would take for
+-- a native implementation of the `js.raw.quickjs` module when bundling. quickjs-libc is left out
+-- (no QJS_BUILD_LIBC).
 local build = require("lde-build")
 
 local ENGINES = { "quickjs" }
@@ -52,7 +54,7 @@ end
 
 local function buildQuickjs()
 	local version = "0.18.0"
-	local lib = "raw/quickjs." .. ext
+	local lib = "raw/libquickjs." .. ext
 	-- Sources live in the cache, beside the libraries, so nothing but the library lands in the output.
 	local srcDir = build.cacheDir .. "/quickjs-ng-" .. version
 	local amalgam = srcDir .. "/quickjs-amalgam.c"

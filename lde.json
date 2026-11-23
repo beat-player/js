@@ -5,7 +5,7 @@
 	"authors": ["David Cruz <david@bycruz.dev>"],
 	"features": {
 		"default": ["quickjs"],
-		"quickjs": ["js.raw.quickjs"]
+		"quickjs": ["js.raw.quickjs", "js.raw.libquickjs"]
 	},
 	"devDependencies": {
 		"lde-test": {

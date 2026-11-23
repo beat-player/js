@@ -1,4 +1,4 @@
--- The QuickJS-ng engine: binds `raw/quickjs.<ext>`, which build.lua compiles from the amalgam and
+-- The QuickJS-ng engine: binds `raw/libquickjs.<ext>`, which build.lua compiles from the amalgam and
 -- `raw/quickjs.c`. `eval` runs a global script and drains its promise jobs before returning.
 local ffi = require("ffi")
 
@@ -13,7 +13,7 @@ ffi.cdef([[
 
 local here = debug.getinfo(1, "S").source:sub(2):match("(.*[/\\])") or ""
 local ext = jit.os == "Windows" and "dll" or (jit.os == "OSX" and "dylib" or "so")
-local lib = ffi.load(here .. "quickjs." .. ext)
+local lib = ffi.load(here .. "libquickjs." .. ext)
 
 ---@type js.raw
 local raw = { name = "quickjs", version = "0.18.0" }
