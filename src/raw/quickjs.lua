@@ -11,15 +11,8 @@ ffi.cdef([[
 	void qjs_free(qjs_ctx *c);
 ]])
 
-local here = debug.getinfo(1, "S").source:sub(2):match("(.*[/\\])")
-local ext = jit.os == "Windows" and "dll" or (jit.os == "OSX" and "dylib" or "so")
--- From a directory the library sits beside this file. In a bundle the module has no directory, and
--- the bundle has written its native libraries out and put them on package.cpath; in an APK neither
--- applies, and the loader finds the library by name in the app's native library directory.
-local file = here ~= nil and here .. "libquickjs." .. ext
-	or package.searchpath("js.raw.libquickjs", package.cpath)
-	or "libquickjs." .. ext
-local lib = ffi.load(file)
+-- A file on package.cpath, like any module, and a part of the program once that is compiled.
+local lib = ffi.load(package.searchpath("js.raw.libquickjs", package.cpath) or "js.raw.libquickjs")
 
 ---@type js.raw
 local raw = { name = "quickjs", version = "0.18.0" }
